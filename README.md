@@ -105,29 +105,78 @@ Veja [.env.example](.env.example) para lista completa.
 
 ## Exemplos de Uso
 
-### Console
+### Buscar imóveis por endereço
 
 ```
-> Qual o valor venal do imóvel 045.123.0001-5?
+> Quero saber o valor de imóveis na Avenida Paulista
 
-O imóvel 045.123.0001-5 possui os seguintes dados:
+Encontrei 3 imóveis na Avenida Paulista:
 
-- **Endereço**: Avenida Paulista, 1500 - Bela Vista
-- **Área Construída**: 1.200 m²
-- **Valor Venal**: R$ 15.000.000,00
-- **Valor IPTU**: R$ 75.000,00
-- **Preço/m²**: R$ 12.500,00
-- **Tipo**: Comercial
-
-> Compare com 045.123.0002-3 e 045.123.0003-1
+| Endereço | Área | Valor Venal | R$/m² | Tipo |
+|----------|------|-------------|-------|------|
+| Av. Paulista, 1500 | 1.200 m² | R$ 15.000.000 | R$ 12.500 | Comercial |
+| Av. Paulista, 1000 | 450 m² | R$ 4.500.000 | R$ 10.000 | Comercial |
+| Av. Paulista, 2000 | 800 m² | R$ 8.800.000 | R$ 11.000 | Comercial |
 ```
 
-### API
+### Análise de mercado por bairro
+
+```
+> Como está o mercado imobiliário nos Jardins?
+
+O bairro Jardins é classificado como região de **alto padrão**:
+
+- **Total de imóveis**: 1.247
+- **Valor médio/m²**: R$ 18.500,00
+- **Variação**: R$ 8.000 a R$ 45.000/m²
+- **Composição**: 72% residencial, 28% comercial
+
+É uma das regiões mais valorizadas de São Paulo, com alta demanda
+e valorização constante nos últimos anos.
+```
+
+### Busca geoespacial
+
+```
+> Encontre imóveis próximos ao Parque Ibirapuera
+
+Encontrei 5 imóveis em um raio de 500m do Parque Ibirapuera:
+
+- Rua Abílio Soares, 750 - R$ 2.800.000 (280 m²)
+- Av. República do Líbano, 1200 - R$ 5.200.000 (420 m²)
+- Rua Tutóia, 380 - R$ 1.900.000 (180 m²)
+...
+```
+
+### Comparar imóveis
+
+```
+> Compare os imóveis da Rua Oscar Freire com os da Alameda Lorena
+
+Comparativo entre as duas ruas no bairro Jardins:
+
+| Métrica | Oscar Freire | Alameda Lorena |
+|---------|--------------|----------------|
+| Valor médio/m² | R$ 22.000 | R$ 19.500 |
+| Predominância | Comercial (85%) | Misto (60/40) |
+| Faixa de valores | R$ 3M - R$ 25M | R$ 1.5M - R$ 12M |
+
+A Oscar Freire apresenta valores 12% superiores, refletindo
+sua posição como principal corredor de luxo da região.
+```
+
+### API REST
 
 ```bash
+# Buscar por endereço
 curl -X POST http://localhost:8080/v1/chat \
   -H "Content-Type: application/json" \
-  -d '{"message": "Analise o mercado do bairro Jardins"}'
+  -d '{"message": "Busque imóveis na Rua Augusta, bairro Consolação"}'
+
+# Análise de mercado
+curl -X POST http://localhost:8080/v1/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Qual o valor médio do m² em Pinheiros?"}'
 ```
 
 ## Desenvolvimento
