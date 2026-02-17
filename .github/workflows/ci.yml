@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
           file: examples/iptu-agent/coverage.out
           flags: iptu-agent
