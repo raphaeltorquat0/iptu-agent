@@ -4,7 +4,7 @@ go 1.24.4
 
 require (
 	google.golang.org/adk v0.0.0-00010101000000-000000000000
-	google.golang.org/genai v1.40.0
+	google.golang.org/genai v1.56.0
 )
 
 require (
